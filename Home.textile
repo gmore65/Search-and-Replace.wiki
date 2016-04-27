@@ -1,0 +1,45 @@
+Welcome to the Search-and-Replace wiki!
+
+
+# **Search and Replace**
+
+function myReplace(str, before, after) {
+
+  var newStr = str.split(" ");
+  
+  var a = new RegExp(before, 'gi'); //this joins the parameter and regExp to one variable.
+  var afterWord = after.split('');
+  for (var x = 0; x < newStr.length; x++) {
+    if (newStr[x].match(a)) {
+      var word = newStr[x].split('');
+     
+      for (var y = 0; y < word.length; y++) {
+        if (word[y] == word[y].toUpperCase()) {
+						console.log("pass")
+          	afterWord[y] = afterWord[y].toUpperCase();
+            
+        }
+        console.log(afterWord)
+        after = afterWord.join('');
+        console.log(x)}
+
+        //newStr[x] = newStr[x].replace(afterWord);
+        console.log(newStr[x]);
+
+      
+      newStr[x].replace(a, after);
+
+
+    }
+
+  }
+
+
+  str = newStr.join(' ');
+
+  str = str.replace(a, after);
+  console.log(str);
+  return str;
+}
+
+myReplace("He is Sleeping on the couch", "Sleeping", "sitting");
